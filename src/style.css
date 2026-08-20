@@ -1,25 +1,47 @@
 :root {
-  --color-bg: #f5f6f8;
+  --color-bg: #f2f4f8;
+  --color-bg-accent: #fff5f5;
   --color-surface: #ffffff;
-  --color-text: #1a1d21;
-  --color-text-muted: #6b7280;
-  --color-border: #e2e4e8;
+  --color-surface-raised: #ffffff;
+  --color-text: #14171a;
+  --color-text-muted: #667085;
+  --color-border: #e4e7ec;
   --color-accent: #e63946;
+  --color-accent-strong: #c1121f;
+  --color-accent-soft: #fdeaec;
   --color-error: #c1121f;
+  --color-error-soft: #fdeaec;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 16px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 20px 48px rgba(16, 24, 40, 0.22);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
   color-scheme: light dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #14161a;
-    --color-surface: #1f2227;
+    --color-bg: #101215;
+    --color-bg-accent: #1c1417;
+    --color-surface: #1a1d21;
+    --color-surface-raised: #21252a;
     --color-text: #f2f3f5;
     --color-text-muted: #9aa0a8;
-    --color-border: #2f333a;
+    --color-border: #2c3037;
     --color-accent: #ff5a68;
+    --color-accent-strong: #ff8189;
+    --color-accent-soft: rgba(255, 90, 104, 0.14);
     --color-error: #ff6b6b;
+    --color-error-soft: rgba(255, 107, 107, 0.14);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -29,6 +51,34 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background:
+    radial-gradient(1200px 480px at 50% -120px, var(--color-bg-accent), transparent),
+    var(--color-bg);
   color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
